@@ -314,16 +314,13 @@ export function ReviewView() {
                   {isInboxPhase ? t('review.inboxEmpty') : t('review.allClear')}
                 </div>
               )}
-              {openTasks.map((task, ti) => (
+              {openTasks.map((task) => (
                 <TaskRow
                   key={task.id}
                   task={task}
                   checkable
                   editable
-                  reorderable
                   deletable
-                  isFirst={ti === 0}
-                  isLast={ti === openTasks.length - 1}
                   right={
                     <div className="flex shrink-0 items-center gap-[5px]">
                       {isInboxPhase && <FileToProject task={task} targets={fileTargets} />}

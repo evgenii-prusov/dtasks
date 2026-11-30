@@ -238,23 +238,6 @@ async def delete_task(task_id: int, session: AsyncSession, user: User) -> None:
     await session.commit()
 
 
-@post("/api/tasks/{task_id:int}/reorder")
-async def reorder_task(
-    task_id: int, data: ReorderPayload, session: AsyncSession, user: User
-) -> list[TaskOut]:
-    if data.direction not in ("up", "down"):
-        raise ClientException(detail="direction must be 'up' or 'down'")
-    task = await get_task(session, task_id, user.id)
-    project = await get_project(session, task.project_id, user.id)
-    tasks = sorted(project.tasks, key=lambda t: t.position)
-    i = next(idx for idx, t in enumerate(tasks) if t.id == task.id)
-    j = i - 1 if data.direction == "up" else i + 1
-    if 0 <= j < len(tasks):
-        tasks[i].position, tasks[j].position = tasks[j].position, tasks[i].position
-    await session.commit()
-    return [task_out(t) for t in sorted(tasks, key=lambda t: t.position)]
-
-
 @post("/api/projects/{project_id:int}/recurrences")
 async def create_recurrence(
     project_id: int, data: RecurrenceRuleCreate, session: AsyncSession, user: User
@@ -397,7 +380,6 @@ route_handlers: list = [
     create_task,
     update_task,
     delete_task,
-    reorder_task,
     create_recurrence,
     update_recurrence,
     delete_recurrence,

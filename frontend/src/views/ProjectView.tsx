@@ -181,16 +181,13 @@ export function ProjectView({
             <Ic n="plus" s={11} /> {t('common.add')}
           </button>
         </div>
-        {open.map((t, i) => (
+        {open.map((t) => (
           <TaskRow
             key={t.id}
             task={t}
             checkable
             editable
-            reorderable
             deletable
-            isFirst={i === 0}
-            isLast={i === open.length - 1}
             allProjects={allProjects}
           />
         ))}

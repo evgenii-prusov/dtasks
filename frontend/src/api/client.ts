@@ -113,11 +113,6 @@ export const api = {
   updateTask: (id: number, patch: TaskPatch) =>
     request<Task>(`/api/tasks/${id}`, { method: 'PATCH', body: JSON.stringify(patch) }),
   deleteTask: (id: number) => request<void>(`/api/tasks/${id}`, { method: 'DELETE' }),
-  reorderTask: (id: number, direction: 'up' | 'down') =>
-    request<Task[]>(`/api/tasks/${id}/reorder`, {
-      method: 'POST',
-      body: JSON.stringify({ direction }),
-    }),
   createRecurrence: (projectId: number, rule: RecurrenceRuleCreate) =>
     request<RecurrenceRule>(`/api/projects/${projectId}/recurrences`, {
       method: 'POST',

@@ -4,7 +4,6 @@ import { mustHaveCount } from '../api/hooks'
 import { useDeleteRecurrence } from '../api/hooks'
 import { useDeleteTask } from '../api/hooks'
 import { useProjects } from '../api/hooks'
-import { useReorderTask } from '../api/hooks'
 import { useUpdateRecurrence } from '../api/hooks'
 import { useUpdateTask } from '../api/hooks'
 import { isDefaultProject, isInboxProject, type Complexity, type Project, type Task } from '../api/types'
@@ -24,9 +23,6 @@ export function TaskRow({
   showProject,
   checkable = false,
   editable = false,
-  reorderable = false,
-  isFirst = false,
-  isLast = false,
   deletable = false,
   right,
   allProjects,
@@ -36,16 +32,12 @@ export function TaskRow({
   showProject?: boolean
   checkable?: boolean
   editable?: boolean
-  reorderable?: boolean
-  isFirst?: boolean
-  isLast?: boolean
   deletable?: boolean
   right?: ReactNode
   allProjects?: Project[]
 }) {
   const { t, i18n } = useTranslation()
   const updateTask = useUpdateTask()
-  const reorderTask = useReorderTask()
   const deleteTask = useDeleteTask()
   const updateRecurrence = useUpdateRecurrence()
   const deleteRecurrence = useDeleteRecurrence()
@@ -365,16 +357,6 @@ export function TaskRow({
         handled()
         toggleGreen()
         return
-      case '[':
-        if (!reorderable || isFirst) return
-        handled()
-        reorderTask.mutate({ id: task.id, direction: 'up' })
-        return
-      case ']':
-        if (!reorderable || isLast) return
-        handled()
-        reorderTask.mutate({ id: task.id, direction: 'down' })
-        return
       case 'Delete':
       case 'Backspace':
         if (!deletable) return
@@ -673,8 +655,8 @@ export function TaskRow({
     )
   }
 
-  // Whether there are swipe-only actions (reorder / delete)
-  const hasSwipeActions = reorderable || deletable
+  // Whether there are swipe-only actions (delete)
+  const hasSwipeActions = deletable
 
   return (
     <div
@@ -748,7 +730,7 @@ export function TaskRow({
         {right !== undefined && <div className="flex shrink-0 items-center">{right}</div>}
       </div>
 
-      {/* Swipe-revealed panel: reorder and delete only */}
+      {/* Swipe-revealed panel: delete only */}
       {hasSwipeActions && (
         <div
           ref={actionsRef}
@@ -760,26 +742,6 @@ export function TaskRow({
             .filter(Boolean)
             .join(' ')}
         >
-          {reorderable && (
-            <div className="flex shrink-0 flex-col gap-px">
-              <button
-                className="btn btn-g px-[5px] py-px text-[9px] leading-none"
-                disabled={isFirst}
-                onClick={() => reorderTask.mutate({ id: task.id, direction: 'up' })}
-                title={t('task.moveUp')}
-              >
-                ▲
-              </button>
-              <button
-                className="btn btn-g px-[5px] py-px text-[9px] leading-none"
-                disabled={isLast}
-                onClick={() => reorderTask.mutate({ id: task.id, direction: 'down' })}
-                title={t('task.moveDown')}
-              >
-                ▼
-              </button>
-            </div>
-          )}
           {deletable && (
             <button
               className="btn btn-g btn-danger shrink-0 px-[6px] py-[5px]"

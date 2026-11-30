@@ -69,7 +69,8 @@ hitting the 2-must-have limit is exactly the friction worth seeing.
 | --- | --- | --- |
 | `task.create` | `POST /api/projects/{id}/tasks` | `project_id` |
 | `task.update` | `PATCH /api/tasks/{id}` | `fields` — which fields the patch carried |
-| `task.delete`, `task.reorder` | | |
+| `task.delete` | | |
+| `task.reorder` | Retired 2026-11-30 with the task reorder arrows; only in older data | |
 | `project.create/update/delete/reorder` | | |
 | `recurrence.create/update/delete` | | |
 | `habit.create/delete`, `habit.log` | | |
