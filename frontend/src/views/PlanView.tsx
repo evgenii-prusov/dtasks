@@ -182,15 +182,13 @@ export function PlanView() {
               {t('plan.searchNoResults', { query: search.trim() })}
             </div>
           ) : (
-            searchResults.map(({ task, project }, i) => (
+            searchResults.map(({ task, project }) => (
               <TaskRow
                 key={task.id}
                 task={task}
                 project={project}
                 showProject
                 editable
-                isFirst={i === 0}
-                isLast={i === searchResults.length - 1}
                 right={
                   <div className="flex shrink-0 gap-[5px]">
                     <button
@@ -283,15 +281,12 @@ export function PlanView() {
               </div>
             )}
 
-            {open.map((task, i) => (
+            {open.map((task) => (
               <TaskRow
                 key={task.id}
                 task={task}
                 editable
-                reorderable
                 deletable
-                isFirst={i === 0}
-                isLast={i === open.length - 1}
                 right={
                   <div className="flex shrink-0 gap-[5px]">
                     <button

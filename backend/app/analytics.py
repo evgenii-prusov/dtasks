@@ -117,7 +117,6 @@ ROUTE_EVENTS: dict[tuple[str, str], tuple[str, str | None, bool]] = {
     ("POST", "/api/projects/{id}/tasks"): ("task.create", "task", False),
     ("PATCH", "/api/tasks/{id}"): ("task.update", "task", True),
     ("DELETE", "/api/tasks/{id}"): ("task.delete", "task", True),
-    ("POST", "/api/tasks/{id}/reorder"): ("task.reorder", "task", True),
     ("POST", "/api/projects/{id}/recurrences"): ("recurrence.create", "recurrence", False),
     ("PATCH", "/api/recurrences/{id}"): ("recurrence.update", "recurrence", True),
     ("DELETE", "/api/recurrences/{id}"): ("recurrence.delete", "recurrence", True),
@@ -143,7 +142,7 @@ DUAL_PATH_EVENTS = frozenset(
         "task.create",
         "task.update",
         "task.delete",
-        "task.reorder",
+        "task.reorder",  # retired 2026-11-30; kept so past weeks keep their value
         "nav.view",
     }
 )

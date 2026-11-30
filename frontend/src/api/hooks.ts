@@ -175,15 +175,6 @@ export function useDeleteTask() {
   })
 }
 
-export function useReorderTask() {
-  const qc = useQueryClient()
-  return useMutation({
-    mutationFn: ({ id, direction }: { id: number; direction: 'up' | 'down' }) =>
-      api.reorderTask(id, direction),
-    onSettled: () => qc.invalidateQueries({ queryKey: ['projects'] }),
-  })
-}
-
 export function useCreateRecurrence() {
   const qc = useQueryClient()
   return useMutation({

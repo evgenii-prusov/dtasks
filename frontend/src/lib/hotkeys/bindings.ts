@@ -68,8 +68,6 @@ export const HOTKEYS = {
     local: true,
   },
   rowEditSeries: { chords: ['e'], labelKey: 'hotkeys.rowEditSeries', group: 'tasks', local: true },
-  rowMoveUp: { chords: ['['], labelKey: 'hotkeys.rowMoveUp', group: 'tasks', local: true },
-  rowMoveDown: { chords: [']'], labelKey: 'hotkeys.rowMoveDown', group: 'tasks', local: true },
   rowDelete: { chords: ['delete', 'backspace'], labelKey: 'hotkeys.rowDelete', group: 'tasks', local: true },
 
   // ── General ───────────────────────────────────────────────────
