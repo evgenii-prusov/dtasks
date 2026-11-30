@@ -134,9 +134,10 @@
     "inboxPhase": "Inbox · {{count}} to sort",
     "inboxHint": "Decide where each one lives, or schedule it. Anything left stays in the Inbox.",
     "inboxEmpty": "Inbox zero ✓",
-    "ageShort": "{{count}}d",
+    "ageShort": "{{days}}d",
     "ageTooltip_one": "Added {{count}} day ago",
-    "ageTooltip_other": "Added {{count}} days ago"
+    "ageTooltip_other": "Added {{count}} days ago",
+    "ageTooltipCapped": "Added more than {{max}} days ago"
   },
   "habits": {
     "title": "Habits",

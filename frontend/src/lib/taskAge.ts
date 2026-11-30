@@ -13,6 +13,12 @@ export const TASK_AGE_NOTICE_DAYS = 14
  */
 export const TASK_AGE_STALE_DAYS = 30
 
+/**
+ * Past this the exact count stops meaning anything: anything older reads "99+".
+ * Ages backfilled for tasks that predate created_at are lower bounds anyway.
+ */
+export const TASK_AGE_DISPLAY_MAX = 99
+
 export type TaskAgeLevel = 'fresh' | 'notice' | 'stale'
 
 /**

@@ -258,6 +258,8 @@ describe('ReviewView task age', () => {
           aged(13, 'Stale task', daysAgo(45)),
           aged(14, 'Added today', new Date().toISOString()),
           aged(15, 'Age unknown', null),
+          aged(16, 'Ancient task', daysAgo(99)),
+          aged(17, 'Fossil task', daysAgo(400)),
         ],
       },
     ])
@@ -277,6 +279,16 @@ describe('ReviewView task age', () => {
     renderAged()
 
     expect(screen.queryByText('0d')).not.toBeInTheDocument()
-    expect(screen.getAllByText(/^\d+d$/)).toHaveLength(3)
+    expect(screen.getAllByText(/^\d+\+?d$/)).toHaveLength(5)
+  })
+
+  it('caps the count at 99, since past that the exact number means nothing', () => {
+    renderAged()
+
+    expect(screen.getByText('99d')).toHaveAttribute('title', 'Added 99 days ago')
+    const capped = screen.getByText('99+d')
+    expect(capped).toHaveAttribute('data-age-level', 'stale')
+    expect(capped).toHaveAttribute('title', 'Added more than 99 days ago')
+    expect(screen.queryByText('400d')).not.toBeInTheDocument()
   })
 })
