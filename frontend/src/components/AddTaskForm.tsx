@@ -143,6 +143,13 @@ export function AddTaskForm({
         placeholder={t('task.notesOptionalPlaceholder')}
         value={notes}
         onChange={(e) => setNotes(e.target.value)}
+        onKeyDown={(e) => {
+          // Plain Enter stays a newline; Cmd/Ctrl+Enter submits, as in TaskRow.
+          if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+            e.preventDefault()
+            submit()
+          }
+        }}
       />
       <div className="flex flex-wrap items-center gap-[7px]">
         <select
