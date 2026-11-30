@@ -21,6 +21,7 @@ import { track } from '../lib/analytics'
 import { HOTKEYS } from '../lib/hotkeys/bindings'
 import { useHotkey } from '../lib/hotkeys/useHotkey'
 import { useTaskNav } from '../lib/taskNav'
+import { taskAgeDays, taskAgeLevel } from '../lib/taskAge'
 
 const MINUTES_PER_PROJECT = 5
 
@@ -59,6 +60,33 @@ function FileToProject({ task, targets }: { task: Task; targets: Project[] }) {
         </optgroup>
       ))}
     </select>
+  )
+}
+
+const AGE_CLASS = {
+  fresh: 'text-ink-3',
+  notice: 'font-bold text-ink-2',
+  stale: 'font-bold text-must',
+} as const
+
+/**
+ * How long a task has sat open. Review is where you decide to drop or reword
+ * what keeps getting skipped, so the age gets louder the longer it waits.
+ */
+function TaskAge({ task }: { task: Task }) {
+  const { t } = useTranslation()
+  const days = taskAgeDays(task.created_at)
+  // Brand-new tasks need no badge; unknown ages (old, un-backfilled rows) get none.
+  if (days == null || days < 1) return null
+  const level = taskAgeLevel(days)
+  return (
+    <span
+      className={`min-w-[30px] text-right text-[11px] tabular-nums whitespace-nowrap ${AGE_CLASS[level]}`}
+      title={t('review.ageTooltip', { count: days })}
+      data-age-level={level}
+    >
+      {t('review.ageShort', { count: days })}
+    </span>
   )
 }
 
@@ -323,6 +351,7 @@ export function ReviewView() {
                   deletable
                   right={
                     <div className="flex shrink-0 items-center gap-[5px]">
+                      <TaskAge task={task} />
                       {isInboxPhase && <FileToProject task={task} targets={fileTargets} />}
                       <button
                         className={`asgn ${task.assigned_today ? 'on' : ''}`}

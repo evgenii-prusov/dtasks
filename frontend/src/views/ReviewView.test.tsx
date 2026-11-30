@@ -20,6 +20,7 @@ function task(id: number, projectId: number, title: string): Task {
     is_green: false,
     completed: false,
     completed_at: null,
+    created_at: null,
     position: 0,
     recurrence_rule_id: null,
     occurrence_date: null,
@@ -237,5 +238,45 @@ describe('ReviewView completed tasks', () => {
     await userEvent.keyboard('{Escape}')
     await userEvent.keyboard('{ArrowRight}')
     expect(currentProject()).toContain('Alpha')
+  })
+})
+
+describe('ReviewView task age', () => {
+  const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString()
+  const aged = (id: number, title: string, createdAt: string | null): Task => ({
+    ...task(id, 1, title),
+    created_at: createdAt,
+  })
+
+  function renderAged() {
+    renderView([
+      {
+        ...project(1, 'Alpha'),
+        tasks: [
+          aged(11, 'Fresh task', daysAgo(3)),
+          aged(12, 'Lingering task', daysAgo(20)),
+          aged(13, 'Stale task', daysAgo(45)),
+          aged(14, 'Added today', new Date().toISOString()),
+          aged(15, 'Age unknown', null),
+        ],
+      },
+    ])
+  }
+
+  it('shows how many days each open task has waited, louder as it ages', () => {
+    renderAged()
+
+    const badge = (days: number) => screen.getByText(`${days}d`)
+    expect(badge(3)).toHaveAttribute('data-age-level', 'fresh')
+    expect(badge(20)).toHaveAttribute('data-age-level', 'notice')
+    expect(badge(45)).toHaveAttribute('data-age-level', 'stale')
+    expect(badge(45)).toHaveAttribute('title', 'Added 45 days ago')
+  })
+
+  it('shows no age for a task added today or one whose age is unknown', () => {
+    renderAged()
+
+    expect(screen.queryByText('0d')).not.toBeInTheDocument()
+    expect(screen.getAllByText(/^\d+d$/)).toHaveLength(3)
   })
 })

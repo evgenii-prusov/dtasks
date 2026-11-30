@@ -96,6 +96,7 @@ const finishedTask: Task = {
   is_green: false,
   completed: true,
   completed_at: '2026-10-01T09:00:00Z',
+  created_at: null,
   position: 0,
   recurrence_rule_id: null,
   occurrence_date: null,

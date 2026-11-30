@@ -213,3 +213,20 @@ async def test_tasks_can_be_parked_in_the_inbox_and_filed_later(client: AsyncTes
 
     after = (await client.get("/api/projects")).json()
     assert after[0]["tasks"] == []
+
+
+async def test_new_task_records_when_it_was_created(client: AsyncTestClient) -> None:
+    # Review shows how long a task has waited; that needs the creation instant,
+    # and it must survive filing the task into another project.
+    from datetime import UTC, datetime
+
+    before = datetime.now(UTC)
+    projects = (await client.get("/api/projects")).json()
+    source, target = projects[0], projects[1]
+    created = (await client.post(f"/api/projects/{source['id']}/tasks", json={"title": "Age me"})).json()
+
+    created_at = datetime.fromisoformat(created["created_at"])
+    assert before <= created_at <= datetime.now(UTC)
+
+    moved = (await client.patch(f"/api/tasks/{created['id']}", json={"project_id": target["id"]})).json()
+    assert moved["created_at"] == created["created_at"]

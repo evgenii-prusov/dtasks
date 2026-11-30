@@ -12,6 +12,8 @@ export interface Task {
   is_green: boolean
   completed: boolean
   completed_at: string | null
+  // UTC instant. Null only for old tasks the 0011 backfill had no evidence for.
+  created_at: string | null
   position: number
   recurrence_rule_id: number | null
   occurrence_date: string | null

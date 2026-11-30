@@ -24,6 +24,7 @@ const task: Task = {
   is_green: false,
   completed: false,
   completed_at: null,
+  created_at: null,
   position: 0,
   recurrence_rule_id: null,
   occurrence_date: null,
