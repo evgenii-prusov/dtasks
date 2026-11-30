@@ -21,7 +21,7 @@ import { track } from '../lib/analytics'
 import { HOTKEYS } from '../lib/hotkeys/bindings'
 import { useHotkey } from '../lib/hotkeys/useHotkey'
 import { useTaskNav } from '../lib/taskNav'
-import { TASK_AGE_DISPLAY_MAX, taskAgeDays, taskAgeLevel } from '../lib/taskAge'
+import { compactTaskAge, taskAgeDays, taskAgeLevel } from '../lib/taskAge'
 
 const MINUTES_PER_PROJECT = 5
 
@@ -79,18 +79,19 @@ function TaskAge({ task }: { task: Task }) {
   // Brand-new tasks need no badge; unknown ages (old, un-backfilled rows) get none.
   if (days == null || days < 1) return null
   const level = taskAgeLevel(days)
-  const capped = days > TASK_AGE_DISPLAY_MAX
+  const { n, unit } = compactTaskAge(days)
+  const label = {
+    days: t('review.ageDays', { n }),
+    months: t('review.ageMonths', { n }),
+    years: t('review.ageYears', { n }),
+  }[unit]
   return (
     <span
       className={`min-w-[36px] text-right text-[11px] tabular-nums whitespace-nowrap ${AGE_CLASS[level]}`}
-      title={
-        capped
-          ? t('review.ageTooltipCapped', { max: TASK_AGE_DISPLAY_MAX })
-          : t('review.ageTooltip', { count: days })
-      }
+      title={t('review.ageTooltip', { count: days })}
       data-age-level={level}
     >
-      {t('review.ageShort', { days: capped ? `${TASK_AGE_DISPLAY_MAX}+` : days })}
+      {label}
     </span>
   )
 }

@@ -271,24 +271,24 @@ describe('ReviewView task age', () => {
     const badge = (days: number) => screen.getByText(`${days}d`)
     expect(badge(3)).toHaveAttribute('data-age-level', 'fresh')
     expect(badge(20)).toHaveAttribute('data-age-level', 'notice')
-    expect(badge(45)).toHaveAttribute('data-age-level', 'stale')
-    expect(badge(45)).toHaveAttribute('title', 'Added 45 days ago')
+    expect(screen.getByText('1mo')).toHaveAttribute('data-age-level', 'stale')
+    expect(screen.getByText('1mo')).toHaveAttribute('title', 'Added 45 days ago')
   })
 
   it('shows no age for a task added today or one whose age is unknown', () => {
     renderAged()
 
     expect(screen.queryByText('0d')).not.toBeInTheDocument()
-    expect(screen.getAllByText(/^\d+\+?d$/)).toHaveLength(5)
+    expect(screen.getAllByText(/^\d+(d|mo|y)$/)).toHaveLength(5)
   })
 
-  it('caps the count at 99, since past that the exact number means nothing', () => {
+  it('switches to months, then years, so the badge stays short', () => {
     renderAged()
 
-    expect(screen.getByText('99d')).toHaveAttribute('title', 'Added 99 days ago')
-    const capped = screen.getByText('99+d')
-    expect(capped).toHaveAttribute('data-age-level', 'stale')
-    expect(capped).toHaveAttribute('title', 'Added more than 99 days ago')
-    expect(screen.queryByText('400d')).not.toBeInTheDocument()
+    expect(screen.getByText('3mo')).toHaveAttribute('title', 'Added 99 days ago')
+    const years = screen.getByText('1y')
+    expect(years).toHaveAttribute('data-age-level', 'stale')
+    expect(years).toHaveAttribute('title', 'Added 400 days ago')
   })
+
 })
