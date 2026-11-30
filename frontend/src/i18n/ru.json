@@ -136,11 +136,13 @@
     "inboxPhase": "Входящие · {{count}} на разбор",
     "inboxHint": "Решите, куда отнести каждую, или запланируйте её. Остальное останется во «Входящих».",
     "inboxEmpty": "Входящие пусты ✓",
-    "ageShort": "{{count}} дн.",
     "ageTooltip_one": "Добавлена {{count}} день назад",
     "ageTooltip_few": "Добавлена {{count}} дня назад",
     "ageTooltip_many": "Добавлена {{count}} дней назад",
-    "ageTooltip_other": "Добавлена {{count}} дня назад"
+    "ageTooltip_other": "Добавлена {{count}} дня назад",
+    "ageDays": "{{n}} дн.",
+    "ageMonths": "{{n}} мес.",
+    "ageYears": "{{n}} г."
   },
   "habits": {
     "title": "Привычки",

@@ -33,3 +33,16 @@ export function taskAgeLevel(days: number): TaskAgeLevel {
   if (days >= TASK_AGE_NOTICE_DAYS) return 'notice'
   return 'fresh'
 }
+
+export type TaskAgeUnit = 'days' | 'months' | 'years'
+
+/**
+ * The badge's compact form: days for the first month, then whole months, then
+ * whole years, so it never grows past "12mo". Months are 30-day blocks; at this
+ * scale "about 3 months" is all the badge needs to say.
+ */
+export function compactTaskAge(days: number): { n: number; unit: TaskAgeUnit } {
+  if (days < 30) return { n: days, unit: 'days' }
+  if (days < 365) return { n: Math.floor(days / 30), unit: 'months' }
+  return { n: Math.floor(days / 365), unit: 'years' }
+}

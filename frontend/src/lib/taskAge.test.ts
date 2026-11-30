@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { taskAgeDays, taskAgeLevel } from './taskAge'
+import { compactTaskAge, taskAgeDays, taskAgeLevel } from './taskAge'
 
 describe('taskAgeDays', () => {
   it('is unknown without a creation time', () => {
@@ -38,5 +38,19 @@ describe('taskAgeLevel', () => {
     [400, 'stale'],
   ] as const)('%i days is %s', (days, level) => {
     expect(taskAgeLevel(days)).toBe(level)
+  })
+})
+
+describe('compactTaskAge', () => {
+  it.each([
+    [1, 1, 'days'],
+    [29, 29, 'days'],
+    [30, 1, 'months'],
+    [116, 3, 'months'],
+    [364, 12, 'months'],
+    [365, 1, 'years'],
+    [800, 2, 'years'],
+  ] as const)('%i days reads as %i %s', (days, n, unit) => {
+    expect(compactTaskAge(days)).toEqual({ n, unit })
   })
 })
