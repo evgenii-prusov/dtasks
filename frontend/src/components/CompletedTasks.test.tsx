@@ -18,6 +18,7 @@ function done(id: number, title: string): Task {
     is_green: false,
     completed: true,
     completed_at: '2026-10-01T09:00:00Z',
+    created_at: null,
     position: id,
     recurrence_rule_id: null,
     occurrence_date: null,

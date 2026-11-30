@@ -84,6 +84,10 @@ class Task(Base):
     is_green: Mapped[bool] = mapped_column(Boolean, default=False)
     completed: Mapped[bool] = mapped_column(Boolean, default=False)
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # NULL only for pre-0011 rows the backfill had no evidence for; every new task gets one.
+    created_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True, default=lambda: datetime.now(UTC)
+    )
     position: Mapped[int] = mapped_column(Integer, default=0)
     recurrence_rule_id: Mapped[int | None] = mapped_column(
         ForeignKey("recurrence_rules.id", ondelete="SET NULL"), nullable=True, index=True

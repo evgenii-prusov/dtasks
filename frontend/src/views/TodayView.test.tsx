@@ -23,6 +23,7 @@ function task(id: number, title: string, extra: Partial<Task> = {}): Task {
     is_green: false,
     completed: false,
     completed_at: null,
+    created_at: null,
     position: id,
     recurrence_rule_id: null,
     occurrence_date: null,

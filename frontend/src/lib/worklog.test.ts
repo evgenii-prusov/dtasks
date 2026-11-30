@@ -95,6 +95,7 @@ describe('unloggedCompletedTasks', () => {
     is_green: false,
     completed: completedAt !== null,
     completed_at: completedAt,
+    created_at: null,
     position: 0,
     recurrence_rule_id: null,
     occurrence_date: null,

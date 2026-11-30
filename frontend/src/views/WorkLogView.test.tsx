@@ -44,6 +44,7 @@ function task(id: number, title: string, over: Partial<Task> = {}): Task {
     is_green: false,
     completed: true,
     completed_at: `${TODAY}T11:00:00Z`,
+    created_at: null,
     position: 0,
     recurrence_rule_id: null,
     occurrence_date: null,

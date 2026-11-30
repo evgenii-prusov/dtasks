@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 
 import msgspec
 
@@ -21,6 +21,7 @@ class TaskOut(msgspec.Struct):
     is_green: bool
     completed: bool
     completed_at: datetime | None
+    created_at: datetime | None
     position: int
     recurrence_rule_id: int | None
     occurrence_date: date | None
@@ -244,6 +245,11 @@ class EventBatchIn(msgspec.Struct):
     events: list[EventIn]
 
 
+def _as_utc(d: datetime | None) -> datetime | None:
+    """SQLite hands timestamps back naive; they were stored as UTC, so say so on the wire."""
+    return d.replace(tzinfo=UTC) if d is not None and d.tzinfo is None else d
+
+
 def task_out(t: Task) -> TaskOut:
     return TaskOut(
         id=t.id,
@@ -257,6 +263,7 @@ def task_out(t: Task) -> TaskOut:
         is_green=t.is_green,
         completed=t.completed,
         completed_at=t.completed_at,
+        created_at=_as_utc(t.created_at),
         position=t.position,
         recurrence_rule_id=t.recurrence_rule_id,
         occurrence_date=t.occurrence_date,

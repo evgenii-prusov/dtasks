@@ -133,7 +133,10 @@
     "emptyBody": "Create a project and add tasks to start reviewing.",
     "inboxPhase": "Inbox · {{count}} to sort",
     "inboxHint": "Decide where each one lives, or schedule it. Anything left stays in the Inbox.",
-    "inboxEmpty": "Inbox zero ✓"
+    "inboxEmpty": "Inbox zero ✓",
+    "ageShort": "{{count}}d",
+    "ageTooltip_one": "Added {{count}} day ago",
+    "ageTooltip_other": "Added {{count}} days ago"
   },
   "habits": {
     "title": "Habits",
